@@ -12,9 +12,6 @@ private const val MAX_CALL_DURATION_EXCLUSIVE = 601
 private const val MAX_SMS_COUNT_EXCLUSIVE = 6
 private const val MAX_INTERNET_MB_EXCLUSIVE = 1001
 
-/**
- * Генерирует список случайных событий потребления услуг связи с заданным [seed] для воспроизводимости.
- */
 fun generateEvents(
     count: Int,
     seed: Int = 42

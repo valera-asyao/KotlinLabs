@@ -1,18 +1,9 @@
 package lab03
 
-/**
- * Общее событие потребления услуги связи.
- */
 sealed interface UsageEvent {
     val subscriberId: Long
 }
 
-/**
- * Событие телефонного звонка.
- *
- * @property subscriberId идентификатор абонента
- * @property durationSeconds продолжительность звонка в секундах
- */
 data class CallEvent(
     override val subscriberId: Long,
     val durationSeconds: Int
@@ -22,12 +13,6 @@ data class CallEvent(
     }
 }
 
-/**
- * Событие отправки SMS-сообщений.
- *
- * @property subscriberId идентификатор абонента
- * @property messageCount количество отправленных сообщений
- */
 data class SmsEvent(
     override val subscriberId: Long,
     val messageCount: Int
@@ -37,12 +22,6 @@ data class SmsEvent(
     }
 }
 
-/**
- * Событие использования мобильного интернета.
- *
- * @property subscriberId идентификатор абонента
- * @property megabytes объём потреблённого трафика в мегабайтах
- */
 data class InternetEvent(
     override val subscriberId: Long,
     val megabytes: Int

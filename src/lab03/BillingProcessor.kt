@@ -26,9 +26,6 @@ data class EventProcessingResult(
     val status: EventProcessingStatus
 )
 
-/**
- * Рассчитывает стоимость события потребления услуги по единым фиксированным ставкам.
- */
 fun calculateEventCost(event: UsageEvent): Double = when (event) {
     is CallEvent -> {
         val minutes = calculateChargedMinutes(event.durationSeconds)
@@ -38,19 +35,12 @@ fun calculateEventCost(event: UsageEvent): Double = when (event) {
     is InternetEvent -> roundMoney(event.megabytes * INTERNET_PRICE_PER_MEGABYTE)
 }
 
-/**
- * Возвращает человекочитаемое название типа услуги.
- */
 fun describeEvent(event: UsageEvent): String = when (event) {
     is CallEvent -> "Телефонный звонок (${event.durationSeconds} сек., ${calculateChargedMinutes(event.durationSeconds)} мин.)"
     is SmsEvent -> "SMS (${event.messageCount} сообщ.)"
     is InternetEvent -> "Мобильный интернет (${event.megabytes} MB)"
 }
 
-/**
- * Обрабатывает событие потребления услуги связи: находит абонента, рассчитывает стоимость,
- * проверяет возможность списания и обновляет баланс при достаточности средств.
- */
 fun processUsageEvent(
     event: UsageEvent,
     subscribers: Map<Long, Subscriber>

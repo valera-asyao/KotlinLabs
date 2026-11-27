@@ -51,11 +51,8 @@ fun main() {
 
     println("\n>>> Дополнительные проверки:")
     val extraEvents = listOf(
-        // Несуществующий абонент
         CallEvent(subscriberId = 9999L, durationSeconds = 60),
-        // Попытка списать сумму больше доступного баланса (у 1001 осталось 93 ₽; 1000 MB = 100 ₽)
         InternetEvent(subscriberId = 1001L, megabytes = 1000),
-        // Граничные значения длительности звонка: ровно 60 сек. (1 мин = 2 ₽) и 61 сек. (2 мин = 4 ₽)
         CallEvent(subscriberId = 1001L, durationSeconds = 60),
         CallEvent(subscriberId = 1001L, durationSeconds = 61)
     )
